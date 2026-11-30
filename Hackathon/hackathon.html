@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>DVI Dashboard</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- SortableJS -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primaryDark: '#040014',
+            secondaryDark: '#1B175D',
+            accentDark: '#1F2384',
+            brightAccent: '#2336A6',
+            neonBlue: '#3532E0',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="
+min-h-screen
+font-sans
+transition-all
+duration-500
+
+bg-gradient-to-br
+from-pink-50
+via-purple-50
+to-blue-100
+
+dark:bg-gradient-to-br
+dark:from-[#040014]
+dark:via-[#1B175D]
+dark:to-[#2336A6]
+">
+
+  <div class="flex min-h-screen">
+
+    <!-- SIDEBAR -->
+    <aside class="
+    w-72
+    bg-white/70
+    dark:bg-gradient-to-b
+    dark:from-[#040014]
+    dark:via-[#1B175D]
+    dark:to-[#2336A6]
+    backdrop-blur-xl
+    text-gray-800
+    dark:text-white
+    flex
+    flex-col
+    justify-between
+    p-6
+    shadow-2xl
+    transition-all
+    duration-500">
+
+      <div>
+
+        <h1 class="text-4xl font-bold mb-12">
+          DVI Dashboard
+        </h1>
+
+        <nav class="space-y-4">
+
+          <button class="
+          w-full
+          text-left
+          px-4
+          py-3
+          rounded-2xl
+          bg-black/5
+          hover:bg-black/10
+          dark:bg-white/10
+          dark:hover:bg-white/20
+          transition-all"
+          id="navHome">
+            🏠 Home
+          </button>
+
+          <button class="
+          w-full
+          text-left
+          px-4
+          py-3
+          rounded-2xl
+          hover:bg-black/10
+          dark:hover:bg-white/10
+          transition-all"
+          id="navResults">
+            📊 Results
+          </button>
+
+          <!-- DARK MODE -->
+          <button id="modeToggle" class="
+          w-full
+          text-left
+          px-4
+          py-3
+          rounded-2xl
+          bg-gray-200
+          hover:bg-gray-300
+          dark:bg-white/10
+          dark:hover:bg-white/20
+          transition-all">
+            🌞 Light Mode
+          </button>
+
+        </nav>
+
+      </div>
+
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        © 2026 DVI Project
+      </p>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="flex-1 flex gap-10 items-start pt-6 px-10 min-h-screen">
+
+      <!-- PHONE -->
+      <div class="
+      w-[430px]
+      h-[780px]
+
+      bg-white/70
+
+      dark:bg-gradient-to-b
+      dark:from-[#1F2384]
+      dark:via-[#1B175D]
+      dark:to-[#040014]
+
+      backdrop-blur-xl
+      rounded-[45px]
+
+      shadow-[0_20px_60px_rgba(0,0,0,0.18)]
+      dark:shadow-[0_20px_60px_rgba(0,0,0,0.45)]
+
+      overflow-hidden
+
+      border
+      border-white/40
+      dark:border-[#3532E0]/40
+
+      transition-all
+      duration-500">
+
+        <!-- HEADER -->
+        <div class="
+        flex
+        items-center
+        justify-between
+        p-6
+        border-b
+        border-gray-200
+        dark:border-[#3532E0]/30">
+
+          <h2 class="
+          text-3xl
+          font-bold
+          text-gray-800
+          dark:text-white">
+            DVI: Auto
+          </h2>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="grid grid-cols-3 gap-4 p-6">
+
+          <!-- SCREEN TIME -->
+          <div class="
+          bg-pink-100
+          dark:bg-[#3532E0]/80
+          rounded-3xl
+          p-4
+          shadow-md">
+
+            <p class="text-sm text-gray-600 dark:text-gray-300">
+              Screen Time
+            </p>
+
+            <h3 class="
+            text-xl
+            font-bold
+            text-gray-800
+            dark:text-white">
+              <span id="screenTimeDisplay">0m 0s</span>
+            </h3>
+
+          </div>
+
+          <!-- RISK -->
+          <div class="
+          bg-purple-100
+          dark:bg-[#2336A6]/80
+          rounded-3xl
+          p-4
+          shadow-md">
+
+            <p class="text-sm text-gray-600 dark:text-gray-300">
+              Risk
+            </p>
+
+            <h3 class="
+            text-xl
+            font-bold
+            text-gray-800
+            dark:text-white">
+              <span id="riskDisplay">—</span>
+            </h3>
+
+          </div>
+
+          <!-- APPS COUNT -->
+          <div class="
+          bg-blue-100
+          dark:bg-[#1F2384]/80
+          rounded-3xl
+          p-4
+          shadow-md">
+
+            <p class="text-sm text-gray-600 dark:text-gray-300">
+              Apps
+            </p>
+
+            <h3 id="appCount" class="
+            text-xl
+            font-bold
+            text-gray-800
+            dark:text-white">
+              0
+            </h3>
+
+          </div>
+
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="px-6 mt-6">
+
+          <div class="
+          bg-gradient-to-r
+          from-pink-200
+          via-purple-200
+          to-blue-200
+
+          dark:bg-gradient-to-r
+          dark:from-[#2336A6]
+          dark:via-[#1F2384]
+          dark:to-[#3532E0]
+
+          rounded-3xl
+          p-6
+          shadow-xl
+
+          border
+          border-transparent
+          dark:border-[#3532E0]/30">
+
+            <h3 class="
+            text-xl
+            font-bold
+            text-gray-800
+            dark:text-white
+            mb-2">
+              Daily Insights
+            </h3>
+
+            <p class="
+            text-sm
+            text-gray-700
+            dark:text-gray-300">
+              <span id="insightsDisplay">Take a quiz to see your personalised insights.</span>
+            </p>
+
+          </div>
+
+        </div>
+                
+      <!-- PHONE APPS -->
+      <div class="px-6 mt-8">
+      <div class="grid grid-cols-3 gap-6">
+
+      <!-- ICON 1 Email -->
+      <a href="email-quiz.html" class="no-underline" aria-label="Open Email quiz">
+        <div class="flex flex-col items-center group cursor-pointer">
+          <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-pink-300 to-pink-400 shadow-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+            <span class="text-3xl">📧</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-700 dark:text-gray-200">Email</p>
+        </div>
+      </a>
+
+      <!-- ICON 2 Messages -->
+      <a href="messages-quiz.html" class="no-underline" aria-label="Open Messages quiz">
+        <div class="flex flex-col items-center group cursor-pointer">
+          <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-purple-300 to-purple-500 shadow-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3">
+            <span class="text-3xl">💬</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-700 dark:text-gray-200">Messages</p>
+        </div>
+      </a>
+
+      <!-- ICON 3 Browser -->
+      <a href="browser-quiz.html" class="no-underline" aria-label="Open Browser quiz">
+        <div class="flex flex-col items-center group cursor-pointer">
+          <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-300 to-blue-500 shadow-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+            <span class="text-3xl">🌐</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-700 dark:text-gray-200">Browser</p>
+        </div>
+      </a>
+
+      <!-- ICON 4 Banking -->
+      <a href="banking-quiz.html" class="no-underline" aria-label="Open Banking quiz">
+        <div class="flex flex-col items-center group cursor-pointer">
+          <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-green-300 to-green-500 shadow-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3">
+            <span class="text-3xl">💵</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-700 dark:text-gray-200">Banking</p>
+        </div>
+      </a>
+
+      <!-- ICON 5 Settings -->
+      <a href="settings-quiz.html" class="no-underline" aria-label="Open Settings quiz">
+        <div class="flex flex-col items-center group cursor-pointer">
+          <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-gray-300 to-gray-500 shadow-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+            <span class="text-3xl">⚙️</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-700 dark:text-gray-200">Settings</p>
+        </div>
+      </a>
+
+      <!-- ICON 6 Add App -->
+      <a href="addapp-quiz.html" class="no-underline" aria-label="Open Add App quiz">
+        <div class="flex flex-col items-center group cursor-pointer">
+          <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-yellow-300 to-yellow-400 shadow-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3">
+            <span class="text-3xl">➕</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-700 dark:text-gray-200">Add App</p>
+        </div>
+      </a>
+
+      </div>
+      </div>
+
+      </div><!-- END PHONE -->
+
+      <!-- WEBSITE APPS -->
+      <div class="flex-1 flex flex-col min-h-0 pt-2">
+
+        <!-- TOP BAR -->
+        <div class="flex items-center justify-between mb-6">
+
+          <h2 class="
+          text-3xl
+          font-bold
+          text-gray-800
+          dark:text-white">
+            Website Apps
+          </h2>
+
+          <!-- ADD BUTTON -->
+          <button id="openModalBtn" class="
+          px-5
+          py-3
+          rounded-2xl
+          bg-[#3532E0]
+          hover:bg-[#2336A6]
+          text-white
+          shadow-lg
+          transition-all
+          hover:scale-105">
+            + Add Website
+          </button>
+
+        </div>
+
+        <!-- APP GRID -->
+        <div id="appGrid" class="
+        grid
+        grid-cols-4
+        gap-8
+        content-start
+        overflow-y-auto
+        overflow-x-hidden
+        max-h-[640px]
+        pr-2">
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalOverlay" class="
+  fixed
+  inset-0
+  bg-black/50
+  backdrop-blur-sm
+  hidden
+  items-center
+  justify-center
+  z-50">
+
+    <!-- MODAL BOX -->
+    <div id="modalBox" class="
+    scale-75
+    opacity-0
+    transition-all
+    duration-300
+
+    w-[380px]
+
+    bg-white
+    dark:bg-[#1B175D]
+
+    rounded-3xl
+    p-6
+
+    shadow-2xl
+
+    border
+    border-gray-200
+    dark:border-[#3532E0]/30">
+
+      <h2 class="
+      text-2xl
+      font-bold
+      text-gray-800
+      dark:text-white
+      mb-4">
+        Add Website
+      </h2>
+
+      <!-- INPUT -->
+      <input
+        id="websiteInput"
+        type="text"
+        placeholder="https://www.whatsapp.com"
+        class="
+        w-full
+        p-4
+        rounded-2xl
+
+        border
+        border-gray-300
+        dark:border-[#3532E0]/30
+
+        dark:bg-[#040014]
+        dark:text-white
+
+        outline-none">
+
+      <!-- BUTTONS -->
+      <div class="flex justify-end gap-3 mt-6">
+
+        <button id="cancelBtn" class="
+        px-4
+        py-2
+        rounded-xl
+
+        bg-gray-200
+        hover:bg-gray-300
+
+        dark:bg-white/10
+        dark:hover:bg-white/20">
+          Cancel
+        </button>
+
+        <button id="saveBtn" class="
+        px-4
+        py-2
+        rounded-xl
+
+        bg-[#3532E0]
+        hover:bg-[#2336A6]
+
+        text-white">
+          Add
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // STORAGE
+    const STORAGE_KEY = "dvi_apps";
+
+    // APPS
+    let apps =
+      JSON.parse(localStorage.getItem(STORAGE_KEY))
+      || [];
+
+    // MIGRATE OLD FAVICONS (one-time fix for apps saved
+    // before we switched to the Google favicon service)
+    apps = apps.map(app => {
+      if (!app.favicon || app.favicon.includes("/favicon.ico")) {
+        try {
+          const domain = new URL(app.url).hostname;
+          app.favicon = `https://www.google.com/s2/favicons?sz=128&domain=${domain}`;
+        } catch {}
+      }
+      return app;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+
+    // ELEMENTS
+    const appGrid =
+      document.getElementById("appGrid");
+
+    const appCount =
+      document.getElementById("appCount");
+
+    // SAVE APPS
+    function saveApps() {
+
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(apps)
+      );
+
+    }
+
+    // GET FAVICON
+    function getFavicon(url) {
+
+      try {
+
+        const domain =
+          new URL(url).hostname;
+
+        // Google's favicon service reliably returns the
+        // real site icon (WhatsApp, Gmail, etc.) at 128px
+        return `https://www.google.com/s2/favicons?sz=128&domain=${domain}`;
+
+      } catch {
+
+        return "https://cdn-icons-png.flaticon.com/512/1006/1006771.png";
+
+      }
+
+    }
+
+    // RENDER APPS
+    function renderApps() {
+
+      appGrid.innerHTML = "";
+
+      // UPDATE COUNT
+      appCount.innerText =
+        apps.length.toString();
+
+      apps.forEach((app, index) => {
+
+        // APP CARD
+        const appCard =
+          document.createElement("div");
+
+        appCard.className = `
+        relative
+        group
+        flex
+        flex-col
+        items-center
+        cursor-pointer
+        transition-all
+        duration-300
+        hover:scale-105`;
+
+        // OPEN WEBSITE
+        appCard.addEventListener("click", () => {
+
+          window.open(
+            app.url,
+            "_blank"
+          );
+
+        });
+
+        // ICON
+        const icon =
+          document.createElement("div");
+
+        icon.className = `
+        w-24
+        h-24
+        rounded-3xl
+
+        bg-white/60
+        dark:bg-white/10
+
+        backdrop-blur-xl
+
+        flex
+        items-center
+        justify-center
+
+        shadow-xl
+
+        border
+        border-white/30
+
+        overflow-hidden`;
+
+        // IMAGE
+        const img =
+          document.createElement("img");
+
+        img.src = app.favicon;
+
+        img.className =
+          "w-16 h-16 object-contain rounded-xl";
+
+        // FALLBACK IMAGE
+        img.onerror = () => {
+
+          img.src =
+          "https://cdn-icons-png.flaticon.com/512/1006/1006771.png";
+
+        };
+
+        icon.appendChild(img);
+
+        // LABEL
+        const label =
+          document.createElement("p");
+
+        label.className = `
+        mt-3
+        text-gray-700
+        dark:text-gray-200
+        font-medium`;
+
+        label.innerText = app.name;
+
+        // DELETE BUTTON
+        const deleteBtn =
+          document.createElement("button");
+
+        deleteBtn.innerHTML = "✕";
+
+        deleteBtn.className = `
+        absolute
+        -top-2
+        -right-2
+
+        w-7
+        h-7
+
+        rounded-full
+
+        bg-red-500
+
+        text-white
+
+        opacity-0
+        group-hover:opacity-100
+
+        transition`;
+
+        // DELETE APP
+        deleteBtn.addEventListener("click", (e) => {
+
+          e.stopPropagation();
+
+          // REMOVE
+          apps.splice(index, 1);
+
+          // SAVE
+          saveApps();
+
+          // RE-RENDER
+          renderApps();
+
+        });
+
+        appCard.appendChild(deleteBtn);
+        appCard.appendChild(icon);
+        appCard.appendChild(label);
+
+        appGrid.appendChild(appCard);
+
+      });
+
+    }
+
+    // INITIAL RENDER
+    renderApps();
+
+    // DRAG + DROP
+    new Sortable(appGrid, {
+
+      animation: 300,
+
+      onEnd: function () {
+
+        const reorderedApps = [];
+
+        const cards =
+          appGrid.children;
+
+        for (let card of cards) {
+
+          const name =
+            card.querySelector("p").innerText;
+
+          const app =
+            apps.find(a => a.name === name);
+
+          reorderedApps.push(app);
+
+        }
+
+        apps = reorderedApps;
+
+        saveApps();
+
+      }
+
+    });
+
+    // MODAL ELEMENTS
+    const modalOverlay =
+      document.getElementById("modalOverlay");
+
+    const modalBox =
+      document.getElementById("modalBox");
+
+    const openModalBtn =
+      document.getElementById("openModalBtn");
+
+    const cancelBtn =
+      document.getElementById("cancelBtn");
+
+    const saveBtn =
+      document.getElementById("saveBtn");
+
+    const websiteInput =
+      document.getElementById("websiteInput");
+
+    // OPEN MODAL
+    function openModal() {
+
+      modalOverlay.classList.remove("hidden");
+
+      modalOverlay.classList.add("flex");
+
+      setTimeout(() => {
+
+        modalBox.classList.remove(
+          "scale-75",
+          "opacity-0"
+        );
+
+        modalBox.classList.add(
+          "scale-100",
+          "opacity-100"
+        );
+
+      }, 10);
+
+    }
+
+    // CLOSE MODAL
+    function closeModal() {
+
+      modalBox.classList.remove(
+        "scale-100",
+        "opacity-100"
+      );
+
+      modalBox.classList.add(
+        "scale-75",
+        "opacity-0"
+      );
+
+      setTimeout(() => {
+
+        modalOverlay.classList.add("hidden");
+
+        modalOverlay.classList.remove("flex");
+
+      }, 300);
+
+    }
+
+    // OPEN
+    openModalBtn.addEventListener(
+      "click",
+      openModal
+    );
+
+    // CLOSE
+    cancelBtn.addEventListener(
+      "click",
+      closeModal
+    );
+
+    // ADD WEBSITE
+    saveBtn.addEventListener("click", () => {
+
+      let url =
+        websiteInput.value.trim();
+
+      // EMPTY
+      if (!url) {
+
+        alert("Please enter a website.");
+
+        return;
+
+      }
+
+      // AUTO HTTPS
+      if (
+        !url.startsWith("http://") &&
+        !url.startsWith("https://")
+      ) {
+
+        url = "https://" + url;
+
+      }
+
+      let hostname;
+
+      try {
+
+        hostname =
+          new URL(url).hostname
+          .replace("www.", "");
+
+      } catch {
+
+        alert("Invalid URL.");
+
+        return;
+
+      }
+
+      // APP NAME
+      const appName =
+        hostname.split(".")[0];
+
+      // PUSH APP
+      apps.push({
+
+        name:
+          appName.charAt(0).toUpperCase() +
+          appName.slice(1),
+
+        url: url,
+
+        favicon:
+          getFavicon(url)
+
+      });
+
+      // SAVE
+      saveApps();
+
+      // RE-RENDER
+      renderApps();
+
+      // CLEAR
+      websiteInput.value = "";
+
+      // CLOSE
+      closeModal();
+
+    });
+
+    // DARK MODE
+    const modeToggle =
+      document.getElementById("modeToggle");
+
+    let isDark = true;
+
+    modeToggle.addEventListener("click", () => {
+
+      isDark = !isDark;
+
+      const html =
+        document.getElementById("htmlRoot");
+
+      if (isDark) {
+
+        html.classList.add("dark");
+
+        modeToggle.innerText =
+          "🌞 Light Mode";
+
+      } else {
+
+        html.classList.remove("dark");
+
+        modeToggle.innerText =
+          "🌙 Dark Mode";
+
+      }
+
+    });
+
+  </script>
+
+  <!-- RESULTS PANEL -->
+  <div id="resultsPanel" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-6">
+    <div class="w-full max-w-3xl max-h-[90vh] bg-white dark:bg-[#07102a] rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-white/20 dark:border-[#3532E0]/30">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-[#3532E0]/30">
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">&#x1F4CA; Quiz Results</h2>
+        <div class="flex gap-3 items-center">
+          <button id="clearResultsBtn" class="px-4 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-sm font-semibold transition-all">Clear All</button>
+          <button id="closeResultsBtn" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/20 text-gray-700 dark:text-white font-semibold transition-all">&#x2715; Close</button>
+        </div>
+      </div>
+      <div id="resultsSummary" class="grid grid-cols-3 gap-4 p-6 border-b border-gray-200 dark:border-[#3532E0]/20"></div>
+      <div id="resultsList" class="overflow-y-auto flex-1 p-6 space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    // ── SCREEN TIME ──────────────────────────────────
+    const SCREEN_TIME_KEY = 'dvi_screen_time_total';
+    const SESSION_START = Date.now();
+    function getAccumSecs() { return parseInt(localStorage.getItem(SCREEN_TIME_KEY) || '0', 10); }
+    function fmtTime(s) {
+      const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+      return h > 0 ? h+'h '+m+'m' : m+'m '+sec+'s';
+    }
+    function tickScreenTime() {
+      const total = getAccumSecs() + Math.floor((Date.now()-SESSION_START)/1000);
+      const el = document.getElementById('screenTimeDisplay');
+      if (el) el.textContent = fmtTime(total);
+    }
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem(SCREEN_TIME_KEY, getAccumSecs() + Math.floor((Date.now()-SESSION_START)/1000));
+    });
+    setInterval(tickScreenTime, 1000);
+    tickScreenTime();
+
+    // ── RISK & INSIGHTS ──────────────────────────────
+    function updateRiskInsights() {
+      const results = JSON.parse(localStorage.getItem('dvi_results') || '[]');
+      const riskEl = document.getElementById('riskDisplay');
+      const insEl  = document.getElementById('insightsDisplay');
+      const scored = results.filter(r => !r.skipped && r.total > 0);
+      if (!scored.length) {
+        if (riskEl) { riskEl.textContent = '—'; riskEl.style.color = ''; }
+        if (insEl)  insEl.textContent = 'Take a quiz to see your personalised insights.';
+        return;
+      }
+      const avg = Math.round(scored.reduce((s,r)=>s+r.score,0)/scored.length);
+      const topicsDone = new Set(scored.map(r=>r.appId)).size;
+      let risk, col;
+      if (avg>=80){risk='Low';col='#22c55e';}
+      else if(avg>=50){risk='Medium';col='#f59e0b';}
+      else{risk='High';col='#ef4444';}
+      if (riskEl) { riskEl.textContent = risk; riskEl.style.color = col; }
+
+      const byTopic = {};
+      scored.forEach(r=>{ if(!byTopic[r.appId])byTopic[r.appId]=[]; byTopic[r.appId].push(r.score); });
+      const avgs = Object.entries(byTopic).map(([t,sc])=>({t,avg:sc.reduce((a,b)=>a+b,0)/sc.length}));
+      avgs.sort((a,b)=>a.avg-b.avg);
+      const weakest = avgs[0];
+      let ins = '';
+      if(avg>=80){
+        ins = 'Great awareness! Avg score: '+avg+'% across '+scored.length+' quiz'+(scored.length>1?'zes':'')+'.'
+            + (topicsDone<6?' Try the remaining '+(6-topicsDone)+' topic(s) to complete your profile.':' You have covered all topics.');
+      } else if(avg>=50){
+        ins = 'You are making progress with an average of '+avg+'%. '
+            + (weakest?'Focus on improving your '+weakest.t+' knowledge — it is your weakest area.':'');
+      } else {
+        ins = 'Your digital security awareness needs attention (avg '+avg+'%). '
+            + (weakest?'Start by reviewing '+weakest.t+' — you scored lowest there.':'');
+      }
+      if (insEl) insEl.textContent = ins;
+    }
+    updateRiskInsights();
+    window.addEventListener('storage', updateRiskInsights);
+    setInterval(updateRiskInsights, 3000);
+
+    // ── RESULTS PANEL ────────────────────────────────
+    function escH(s){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function renderResults() {
+      const results = JSON.parse(localStorage.getItem('dvi_results') || '[]');
+      const sumEl  = document.getElementById('resultsSummary');
+      const listEl = document.getElementById('resultsList');
+      const scored = results.filter(r=>!r.skipped&&r.total>0);
+      const avg    = scored.length ? Math.round(scored.reduce((s,r)=>s+r.score,0)/scored.length) : 0;
+      let riskLabel='—', riskCls='text-gray-400';
+      if(scored.length){ if(avg>=80){riskLabel='Low';riskCls='text-green-500';}else if(avg>=50){riskLabel='Medium';riskCls='text-yellow-500';}else{riskLabel='High';riskCls='text-red-500';} }
+
+      sumEl.innerHTML = `
+        <div class="bg-gray-50 dark:bg-white/5 rounded-2xl p-4 text-center">
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Quizzes Taken</p>
+          <p class="text-2xl font-bold text-gray-800 dark:text-white">${results.length}</p>
+        </div>
+        <div class="bg-gray-50 dark:bg-white/5 rounded-2xl p-4 text-center">
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Avg Score</p>
+          <p class="text-2xl font-bold text-gray-800 dark:text-white">${scored.length?avg+'%':'—'}</p>
+        </div>
+        <div class="bg-gray-50 dark:bg-white/5 rounded-2xl p-4 text-center">
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Risk Level</p>
+          <p class="text-2xl font-bold ${riskCls}">${riskLabel}</p>
+        </div>`;
+
+      if (!results.length) {
+        listEl.innerHTML = '<p class="text-center text-gray-400 py-8">No quiz results yet. Complete a quiz to see your answers here.</p>';
+        return;
+      }
+      const emo = {Email:'📧',Messages:'💬',Browser:'🌐',Banking:'💵',Settings:'⚙️','Add App':'➕'};
+      listEl.innerHTML = results.map(r => {
+        const dt = new Date(r.date).toLocaleString();
+        const sc = r.skipped?'text-gray-400':r.score>=80?'text-green-500':r.score>=50?'text-yellow-500':'text-red-500';
+        const rows = r.skipped
+          ? '<p class="text-sm text-gray-400 mt-2 italic">Quiz was skipped.</p>'
+          : (r.details||[]).map((d,i)=>`
+            <div class="flex items-start gap-2 text-sm mt-2">
+              <span class="${d.isCorrect?'text-green-500':'text-red-400'} mt-0.5 flex-shrink-0">${d.isCorrect?'✓':'✗'}</span>
+              <div>
+                <p class="text-gray-700 dark:text-gray-300 font-medium">Q${i+1}: ${escH(d.q)}</p>
+                <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">
+                  Your answer: <span class="${d.isCorrect?'text-green-500':'text-red-400'} font-semibold">${escH(d.chosen||'No answer')}</span>
+                  ${!d.isCorrect?' &middot; Correct: <span class="text-green-500 font-semibold">'+escH(d.correct)+'</span>':''}
+                </p>
+              </div>
+            </div>`).join('');
+        return `<div class="bg-gray-50 dark:bg-white/5 rounded-2xl p-4 border border-gray-100 dark:border-white/10">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${emo[r.appId]||'📱'}</span>
+              <span class="font-bold text-gray-800 dark:text-white">${escH(r.appId)}</span>
+              <span class="text-xs text-gray-400">${dt}</span>
+            </div>
+            <span class="text-xl font-bold ${sc}">${r.skipped?'Skipped':r.score+'%'}</span>
+          </div>
+          <div class="mt-2 border-t border-gray-200 dark:border-white/10 pt-2">${rows}</div>
+        </div>`;
+      }).join('');
+    }
+
+    const panel = document.getElementById('resultsPanel');
+    document.getElementById('navResults').addEventListener('click', ()=>{
+      renderResults();
+      panel.classList.remove('hidden');
+      panel.classList.add('flex');
+    });
+    document.getElementById('closeResultsBtn').addEventListener('click', ()=>{
+      panel.classList.add('hidden');
+      panel.classList.remove('flex');
+    });
+    panel.addEventListener('click', e=>{ if(e.target===panel){ panel.classList.add('hidden'); panel.classList.remove('flex'); }});
+    document.getElementById('clearResultsBtn').addEventListener('click', ()=>{
+      if(confirm('Clear all quiz results? This will reset your risk score and insights.')){
+        localStorage.removeItem('dvi_results');
+        updateRiskInsights();
+        renderResults();
+      }
+    });
+  </script>
+
+  <!-- AI CHATBOT BUBBLE -->
+  <button id="chatBubble" title="Ask DVI AI" style="
+    position:fixed; bottom:32px; right:32px; z-index:50;
+    width:60px; height:60px; border-radius:50%;
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    box-shadow:0 8px 30px rgba(79,70,229,0.45);
+    border:none; cursor:pointer; font-size:26px;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform 200ms ease, box-shadow 200ms ease;">
+    🤖
+  </button>
+
+  <!-- CHATBOT PANEL -->
+  <div id="chatPanel" style="
+    position:fixed; bottom:104px; right:32px; z-index:50;
+    width:360px; max-height:520px;
+    background:white; border-radius:20px;
+    box-shadow:0 20px 60px rgba(2,6,23,0.25);
+    display:none; flex-direction:column; overflow:hidden;
+    border:1px solid rgba(79,70,229,0.15);"
+    class="dark:bg-[#07102a]">
+
+    <!-- Chat header -->
+    <div style="
+      padding:16px 18px;
+      background:linear-gradient(135deg,#4f46e5,#06b6d4);
+      display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:20px;">🤖</span>
+        <div>
+          <div style="font-weight:700;color:white;font-size:15px;">DVI Security AI</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.75);">Ask me anything about digital safety</div>
+        </div>
+      </div>
+      <button id="chatClose" style="background:none;border:none;color:white;font-size:20px;cursor:pointer;line-height:1;">✕</button>
+    </div>
+
+    <!-- Messages -->
+    <div id="chatMessages" style="
+      flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px;
+      max-height:340px; background:#f9fafb;">
+      <div class="chat-msg ai" style="
+        background:white; border-radius:14px 14px 14px 4px;
+        padding:10px 14px; font-size:13px; line-height:1.5;
+        box-shadow:0 2px 8px rgba(0,0,0,0.06); max-width:88%; align-self:flex-start;">
+        👋 Hi! I'm your DVI Security AI. Ask me anything about digital safety — passwords, phishing, privacy, banking security, or anything else!
+      </div>
+    </div>
+
+    <!-- Suggested questions -->
+    <div id="chatSuggestions" style="padding:0 12px 8px;display:flex;flex-wrap:wrap;gap:6px;">
+      <button class="chat-suggest" style="font-size:11px;padding:5px 10px;border-radius:20px;border:1px solid #e5e7eb;background:white;cursor:pointer;color:#374151;transition:all 150ms;">How do I spot phishing?</button>
+      <button class="chat-suggest" style="font-size:11px;padding:5px 10px;border-radius:20px;border:1px solid #e5e7eb;background:white;cursor:pointer;color:#374151;transition:all 150ms;">What makes a strong password?</button>
+      <button class="chat-suggest" style="font-size:11px;padding:5px 10px;border-radius:20px;border:1px solid #e5e7eb;background:white;cursor:pointer;color:#374151;transition:all 150ms;">Is public Wi-Fi safe?</button>
+    </div>
+
+    <!-- Input -->
+    <div style="padding:12px;border-top:1px solid #f0f0f0;display:flex;gap:8px;background:white;">
+      <input id="chatInput" type="text" placeholder="Ask a security question…" style="
+        flex:1; padding:9px 12px; border-radius:10px;
+        border:1px solid #e5e7eb; font-size:13px; outline:none;
+        font-family:inherit;" />
+      <button id="chatSend" style="
+        padding:9px 16px; border-radius:10px;
+        background:linear-gradient(135deg,#4f46e5,#06b6d4);
+        color:white; border:none; cursor:pointer; font-weight:600; font-size:13px;">
+        Send
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ── AI DAILY INSIGHTS ─────────────────────────────
+    let aiInsightsCache = null;
+    let aiInsightsGenerating = false;
+
+    async function generateAIInsights() {
+      if (aiInsightsGenerating) return;
+      const results = JSON.parse(localStorage.getItem('dvi_results') || '[]');
+      const scored = results.filter(r => !r.skipped && r.total > 0);
+      if (!scored.length) return;
+
+      aiInsightsGenerating = true;
+      const insEl = document.getElementById('insightsDisplay');
+      if (insEl) {
+        insEl.style.opacity = '0.5';
+        insEl.textContent = 'AI is generating your personalised insights…';
+      }
+
+      const avg = Math.round(scored.reduce((s,r)=>s+r.score,0)/scored.length);
+      const byTopic = {};
+      scored.forEach(r=>{ if(!byTopic[r.appId])byTopic[r.appId]=[]; byTopic[r.appId].push(r.score); });
+      const topicSummary = Object.entries(byTopic).map(([t,sc])=>
+        t+': '+Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+'%').join(', ');
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            system: 'You are a concise digital safety advisor on a dashboard. Write 1-2 sentences of personalised insight. Be specific, encouraging, and actionable. No bullet points.',
+            messages: [{ role: 'user', content:
+              `User quiz data — Overall average: ${avg}%. Topics completed: ${topicSummary}. Total quizzes: ${scored.length}.
+Write a short personalised daily insight about their digital security awareness and what they should focus on next.` }]
+          })
+        });
+        const data = await res.json();
+        const text = data.content && data.content[0] ? data.content[0].text : null;
+        if (text && insEl) {
+          aiInsightsCache = text;
+          insEl.style.transition = 'opacity 400ms';
+          insEl.style.opacity = '0';
+          setTimeout(() => { insEl.textContent = text; insEl.style.opacity = '1'; }, 300);
+        }
+      } catch(e) {}
+      aiInsightsGenerating = false;
+    }
+
+    // Generate AI insights 2 seconds after page load if results exist
+    setTimeout(() => {
+      const results = JSON.parse(localStorage.getItem('dvi_results') || '[]');
+      if (results.filter(r=>!r.skipped).length > 0) generateAIInsights();
+    }, 2000);
+
+    // Regenerate when results change
+    window.addEventListener('storage', () => {
+      const results = JSON.parse(localStorage.getItem('dvi_results') || '[]');
+      if (results.filter(r=>!r.skipped).length > 0) generateAIInsights();
+    });
+
+    // ── AI CHATBOT ────────────────────────────────────
+    const chatBubble   = document.getElementById('chatBubble');
+    const chatPanel    = document.getElementById('chatPanel');
+    const chatClose    = document.getElementById('chatClose');
+    const chatInput    = document.getElementById('chatInput');
+    const chatSend     = document.getElementById('chatSend');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatSuggests = document.querySelectorAll('.chat-suggest');
+
+    const chatHistory  = []; // [{role, content}]
+
+    chatBubble.addEventListener('click', () => {
+      const open = chatPanel.style.display === 'flex';
+      chatPanel.style.display = open ? 'none' : 'flex';
+      if (!open) chatInput.focus();
+    });
+    chatClose.addEventListener('click', () => { chatPanel.style.display = 'none'; });
+
+    chatBubble.addEventListener('mouseenter', () => {
+      chatBubble.style.transform = 'scale(1.1)';
+      chatBubble.style.boxShadow = '0 12px 40px rgba(79,70,229,0.55)';
+    });
+    chatBubble.addEventListener('mouseleave', () => {
+      chatBubble.style.transform = 'scale(1)';
+      chatBubble.style.boxShadow = '0 8px 30px rgba(79,70,229,0.45)';
+    });
+
+    chatSuggests.forEach(btn => {
+      btn.addEventListener('click', () => sendChat(btn.textContent));
+    });
+
+    chatInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(chatInput.value); }
+    });
+    chatSend.addEventListener('click', () => sendChat(chatInput.value));
+
+    function appendMessage(role, text) {
+      const isAI = role === 'ai';
+      const div = document.createElement('div');
+      div.style.cssText = `
+        background:${isAI ? 'white' : 'linear-gradient(135deg,#4f46e5,#06b6d4)'};
+        color:${isAI ? '#1f2937' : 'white'};
+        border-radius:${isAI ? '14px 14px 14px 4px' : '14px 14px 4px 14px'};
+        padding:10px 14px; font-size:13px; line-height:1.55;
+        box-shadow:0 2px 8px rgba(0,0,0,0.06);
+        max-width:88%; align-self:${isAI ? 'flex-start' : 'flex-end'};
+        white-space:pre-wrap;`;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    function appendTyping() {
+      const div = document.createElement('div');
+      div.id = 'chatTyping';
+      div.style.cssText = `
+        background:white; border-radius:14px 14px 14px 4px;
+        padding:10px 14px; font-size:13px; align-self:flex-start;
+        box-shadow:0 2px 8px rgba(0,0,0,0.06); color:#9ca3af;`;
+      div.textContent = '● ● ●';
+      div.style.animation = 'pulse 1s infinite';
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    async function sendChat(text) {
+      text = (text || '').trim();
+      if (!text) return;
+      chatInput.value = '';
+      document.getElementById('chatSuggestions').style.display = 'none';
+
+      appendMessage('user', text);
+      chatHistory.push({ role: 'user', content: text });
+
+      const typing = appendTyping();
+
+      // Include user's quiz context if available
+      const results = JSON.parse(localStorage.getItem('dvi_results') || '[]');
+      const scored = results.filter(r=>!r.skipped&&r.total>0);
+      const contextNote = scored.length
+        ? `The user has completed ${scored.length} quiz(zes) with an average score of ${Math.round(scored.reduce((s,r)=>s+r.score,0)/scored.length)}%.`
+        : 'The user has not completed any quizzes yet.';
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            system: `You are DVI Security AI, a friendly and knowledgeable digital safety assistant embedded in the DVI Dashboard app. ${contextNote}
+Answer questions about digital security, privacy, safe browsing, phishing, passwords, banking safety, and related topics. Be concise (2-4 sentences), practical, and friendly. If asked about something unrelated to digital safety, gently redirect.`,
+            messages: chatHistory
+          })
+        });
+        const data = await res.json();
+        const reply = data.content && data.content[0] ? data.content[0].text : 'Sorry, I had trouble responding. Please try again.';
+        typing.remove();
+        appendMessage('ai', reply);
+        chatHistory.push({ role: 'assistant', content: reply });
+      } catch(e) {
+        typing.remove();
+        appendMessage('ai', 'Connection error. Please check your internet and try again.');
+      }
+    }
+  </script>
+
+</body>
+
+</html>
